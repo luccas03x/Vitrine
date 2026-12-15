@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitrine · painel de vendas para quem vende no Mercado Livre</title>
+  <meta name="description" content="Envie o relatório de vendas do Mercado Livre e veja faturamento, receita líquida, produtos campeões e alertas. Tudo no seu navegador.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e5b46'/%3E%3Cpath d='M8 23V14M13 23V9M18 23v-6M23 23V12' stroke='%23f4f1ea' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__dentro">
+      <a class="marca" href="./">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 23V14M13 23V9M18 23v-6M23 23V12"/></svg>
+        <span>Vitrine</span>
+      </a>
+      <div class="topo__arquivo" id="topo-arquivo" hidden>
+        <span id="nome-arquivo"></span>
+        <button type="button" class="botao-texto" id="ajustar">Ajustar colunas</button>
+        <button type="button" class="botao-texto" id="trocar">Trocar arquivo</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Tela 1: enviar o relatório -->
+    <section class="inicio" id="tela-inicio">
+      <div class="inicio__texto">
+        <p class="sobretitulo">Painel de vendas para marketplace</p>
+        <h1>Quanto a sua loja do Mercado Livre realmente deixou no bolso?</h1>
+        <p class="inicio__lede">Envie o relatório de vendas e veja, em segundos, o faturamento, quanto sobrou depois das tarifas e do frete, os produtos que puxam a loja e os que estão atrapalhando.</p>
+        <ul class="inicio__pontos">
+          <li><strong>Nada sai do seu computador.</strong> A planilha é lida no próprio navegador.</li>
+          <li><strong>Funciona com qualquer planilha</strong> que tenha data, produto e valor de cada venda.</li>
+          <li><strong>IA opcional</strong> para tirar dúvidas sobre os números, com a sua chave gratuita da Groq.</li>
+        </ul>
+      </div>
+
+      <div class="inicio__envio">
+        <label class="soltar" id="soltar">
+          <input type="file" id="arquivo" accept=".xlsx,.csv,.txt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span class="soltar__titulo">Arraste o relatório aqui</span>
+          <span class="soltar__sub">ou clique para escolher · .xlsx ou .csv</span>
+        </label>
+        <p class="erro" id="erro-arquivo" role="alert" hidden></p>
+
+        <div class="inicio__alternativas">
+          <button type="button" class="botao" id="usar-exemplo">Ver com dados de exemplo</button>
+          <a class="botao botao--leve" href="modelo-vendas.csv" download>Baixar planilha modelo</a>
+        </div>
+
+        <details class="ajuda">
+          <summary>Como baixar o relatório no Mercado Livre</summary>
+          <ol>
+            <li>Entre na sua conta de vendedor e abra a página de <strong>Vendas</strong>.</li>
+            <li>Filtre o período que você quer analisar (quanto maior, melhor a comparação).</li>
+            <li>Use a opção de <strong>baixar ou exportar</strong> as vendas em Excel.</li>
+            <li>Envie o arquivo aqui do jeito que ele veio. As colunas são reconhecidas sozinhas.</li>
+          </ol>
+          <p>Vende em outro lugar ou controla tudo numa planilha própria? Use a <a href="modelo-vendas.csv" download>planilha modelo</a> ou qualquer planilha com data, produto e valor de cada venda.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Tela 2: conferir as colunas -->
+    <section class="colunas" id="tela-colunas" hidden>
+      <h1>Confira as colunas</h1>
+      <p class="colunas__lede" id="colunas-resumo"></p>
+      <form id="form-colunas">
+        <div class="colunas__lista" id="lista-colunas"></div>
+        <p class="erro" id="erro-colunas" role="alert" hidden></p>
+        <div class="colunas__acoes">
+          <button type="button" class="botao botao--leve" id="voltar">Voltar</button>
+          <button type="submit" class="botao">Ver o painel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tela 3: painel -->
+    <section class="painel" id="tela-painel" hidden>
+      <p class="aviso-exemplo" id="aviso-exemplo" hidden>Você está vendo uma <strong>loja fictícia</strong> de acessórios para celular. <button type="button" class="botao-texto" id="enviar-meu">Enviar o meu relatório</button></p>
+
+      <div class="periodo">
+        <div class="periodo__botoes" role="group" aria-label="Período">
+          <button type="button" data-dias="7">7 dias</button>
+          <button type="button" data-dias="30" aria-pressed="true">30 dias</button>
+          <button type="button" data-dias="90">90 dias</button>
+          <button type="button" data-dias="0">Tudo</button>
+        </div>
+        <p class="periodo__texto" id="periodo-texto"></p>
+      </div>
+
+      <div class="numeros" id="numeros"></div>
+
+      <div class="duas-colunas">
+        <article class="bloco bloco--grafico">
+          <header class="bloco__topo">
+            <h2>Evolução</h2>
+            <p class="legenda"><span class="cor cor--bruto"></span>Bruto <span class="cor cor--liquido"></span>Líquido</p>
+          </header>
+          <div class="grafico" id="grafico-linhas"></div>
+        </article>
+
+        <article class="bloco">
+          <header class="bloco__topo"><h2>O que chama atenção</h2></header>
+          <ul class="alertas" id="alertas"></ul>
+        </article>
+      </div>
+
+      <div class="duas-colunas duas-colunas--produtos">
+        <article class="bloco">
+          <header class="bloco__topo">
+            <h2>Produtos</h2>
+            <input type="search" id="busca" class="busca" placeholder="Buscar produto" aria-label="Buscar produto">
+          </header>
+          <div class="tabela-rolagem">
+            <table class="tabela" id="tabela">
+              <thead>
+                <tr>
+                  <th data-ordem="titulo" scope="col">Produto</th>
+                  <th data-ordem="unidades" scope="col" class="num">Unid.</th>
+                  <th data-ordem="bruto" scope="col" class="num">Bruto</th>
+                  <th data-ordem="custos" scope="col" class="num">Tarifas e frete</th>
+                  <th data-ordem="liquido" scope="col" class="num" aria-sort="descending">Líquido</th>
+                  <th data-ordem="margem" scope="col" class="num">Margem</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="tabela__rodape" id="tabela-rodape"></p>
+        </article>
+
+        <article class="bloco">
+          <header class="bloco__topo"><h2>Por dia da semana</h2></header>
+          <p class="bloco__nota">Receita líquida média em cada dia</p>
+          <div class="grafico" id="grafico-barras"></div>
+        </article>
+      </div>
+
+      <article class="bloco ia" id="ia">
+        <header class="bloco__topo">
+          <h2>Pergunte sobre a sua loja</h2>
+          <span class="estado-ia" id="estado-ia">IA desligada</span>
+        </header>
+
+        <div class="ia__chave" id="ia-chave">
+          <p>A IA lê <strong>só o resumo dos números</strong> que aparece neste painel, nunca a planilha inteira. Para ligar, cole uma chave gratuita da <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a>. Ela fica salva apenas neste navegador.</p>
+          <form class="ia__form-chave" id="form-chave">
+            <input type="password" id="chave" placeholder="gsk_..." autocomplete="off" aria-label="Chave da API da Groq">
+            <button type="submit" class="botao">Ligar IA</button>
+          </form>
+          <p class="erro" id="erro-ia" role="alert" hidden></p>
+        </div>
+
+        <div class="ia__conversa" id="ia-conversa" hidden>
+          <div class="mensagens" id="mensagens" aria-live="polite"></div>
+          <div class="sugestoes" id="sugestoes">
+            <button type="button">Qual produto eu deveria divulgar mais?</button>
+            <button type="button">Por que a margem está assim?</button>
+            <button type="button">O que mudou em relação ao período anterior?</button>
+            <button type="button">Onde eu estou perdendo dinheiro?</button>
+          </div>
+          <form class="ia__form" id="form-pergunta">
+            <input type="text" id="pergunta" placeholder="Pergunte algo sobre as vendas" autocomplete="off" aria-label="Pergunta">
+            <button type="submit" class="botao">Perguntar</button>
+          </form>
+          <button type="button" class="botao-texto ia__desligar" id="desligar-ia">Remover chave</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Vitrine · feito por Luccas Alberto · <a href="https://github.com/luccas03x/Vitrine">código no GitHub</a></p>
+    <p>Projeto independente, sem relação com o Mercado Livre.</p>
+  </footer>
+
+  <script src="js/leitor.js"></script>
+  <script src="js/analise.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/ia.js"></script>
+  <script src="js/exemplo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
