@@ -122,7 +122,7 @@ Os testes conferem a leitura de valores e datas nos vários formatos, a leitura 
 
 ## 🤖 Uso de IA no desenvolvimento
 
-Eu tinha essa ideia desde 2024, mas não sabia como organizá-la: o que o painel deveria mostrar, por onde começar e como transformar tudo isso num projeto. O Claude me ajudou a organizar essas ideias e a transformá-las em código. Ele me ajudou a:
+Eu tinha essa ideia desde 2024, mas não sabia como organizá-la: o que o painel deveria mostrar, por onde começar e como transformar tudo isso num projeto. O Claude me ajudou a organizar essas ideias e a transformá-las em código. Ele também me ajudou a:
 
 - trocar a conexão com a API do Mercado Livre pelo relatório de vendas;
 - escrever a leitura de `.xlsx` e `.csv` e o reconhecimento das colunas;
