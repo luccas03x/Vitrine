@@ -105,10 +105,6 @@ node --test
 
 Os testes conferem a leitura de valores e datas nos vários formatos, a leitura de `.csv` e de um `.xlsx` de verdade, o reconhecimento das colunas do relatório do Mercado Livre e da planilha modelo, os cálculos (totais, cancelamentos, produtos, períodos e séries), os alertas e o resumo enviado para a IA.
 
-### Publicar no GitHub Pages
-
-No GitHub, vá em **Settings > Pages** e escolha publicar a partir da branch `main`, pasta `/docs`.
-
 ## 🔒 Privacidade
 
 - A planilha é lida **no navegador** e não é enviada para nenhum servidor.
@@ -126,7 +122,11 @@ No GitHub, vá em **Settings > Pages** e escolha publicar a partir da branch `ma
 
 ## 🤖 Uso de IA no desenvolvimento
 
-Eu tinha essa ideia desde 2024, mas não sabia como organizá-la: o que o painel deveria mostrar, por onde começar e como transformar tudo isso num projeto. O Claude me ajudou a organizar essas ideias e a transformá-las em código.
+Eu tinha essa ideia desde 2024, mas não sabia como organizá-la: o que o painel deveria mostrar, por onde começar e como transformar tudo isso num projeto. O Claude me ajudou a organizar essas ideias e a transformá-las em código. Ele me ajudou a:
+
+- trocar a conexão com a API do Mercado Livre pelo relatório de vendas;
+- escrever a leitura de `.xlsx` e `.csv` e o reconhecimento das colunas;
+- escrever os cálculos, os alertas, os gráficos em SVG e a integração com a IA da Groq.
 
 O Claude foi só uma ferramenta de desenvolvimento e não faz parte do site. A IA que a Vitrine usa no chat é o modelo `gpt-oss-20b`, da OpenAI, pela API da Groq.
 
