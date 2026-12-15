@@ -15,6 +15,12 @@
 
 A **Vitrine** é um painel de vendas para pequenos vendedores de marketplace, pensado principalmente para o **Mercado Livre**. O Mercado Livre deixa baixar a lista de vendas em Excel, mas olhar aquela planilha não responde as perguntas que importam: quanto sobrou depois das tarifas e do frete? Quais produtos puxam a loja? Quais vendem bastante, mas quase não deixam dinheiro?
 
+### De onde veio a ideia
+
+Em 2024, eu tinha com a minha família um e-commerce, a **Lulumar E-commerce**. No dia a dia da loja, eu sentia falta de uma forma simples de entender as vendas: saber o que estava dando certo, quanto ia embora em tarifas e frete e onde dava para vender mais. Foi aí que tive a ideia de um painel que transformasse o relatório de vendas num resumo fácil de ler, com uma noção clara dos gastos.
+
+Na época, eu não sabia muito bem como tirar essa ideia do papel. A Lulumar acabou não dando certo e decidimos encerrar a loja, mas a ideia ficou guardada. Em 2026, finalmente consegui organizá-la e colocar o projeto em prática.
+
 Você envia o relatório (`.xlsx` ou `.csv`) e o painel mostra:
 
 - **Números principais** do período: faturamento bruto, receita líquida (depois das tarifas e do frete), margem, pedidos, ticket médio e cancelamentos, com a comparação com o período anterior
@@ -26,7 +32,7 @@ Você envia o relatório (`.xlsx` ou `.csv`) e o painel mostra:
 
 Também dá para ver tudo funcionando com uma **loja de exemplo** (6 meses de vendas fictícias), sem precisar ter uma conta de vendedor.
 
-> ℹ️ **Projeto pessoal, feito em 2026.** Tudo roda no navegador, sem servidor: a planilha não é enviada para lugar nenhum.
+> ℹ️ **Projeto pessoal:** ideia de 2024, colocada em prática em 2026. Tudo roda no navegador, sem servidor: a planilha não é enviada para lugar nenhum.
 
 ## 🧠 Como funciona
 
@@ -120,14 +126,7 @@ No GitHub, vá em **Settings > Pages** e escolha publicar a partir da branch `ma
 
 ## 🤖 Uso de IA no desenvolvimento
 
-Este projeto foi feito com a ajuda do Claude. Ele me ajudou a:
-
-- pensar em como fazer a ideia funcionar no GitHub Pages, trocando a conexão com a API do Mercado Livre pelo relatório de vendas;
-- escrever a leitura de `.xlsx` e `.csv` e o reconhecimento das colunas;
-- escrever os cálculos, os alertas, os gráficos em SVG e a integração com a IA da Groq;
-- escrever os testes e o README.
-
-Da minha parte, eu defini a ideia e o que o painel deveria mostrar, testei o site com os dados de exemplo e com relatórios, pedi os ajustes e publiquei no GitHub Pages.
+Eu tinha essa ideia desde 2024, mas não sabia como organizá-la: o que o painel deveria mostrar, por onde começar e como transformar tudo isso num projeto. O Claude me ajudou a organizar essas ideias e a transformá-las em código.
 
 O Claude foi só uma ferramenta de desenvolvimento e não faz parte do site. A IA que a Vitrine usa no chat é o modelo `gpt-oss-20b`, da OpenAI, pela API da Groq.
 
